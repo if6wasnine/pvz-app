@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "result": "PASS",
+  "checks": [
+    {
+      "command": "go run ./cmd/server",
+      "configuration": ".env, без DATABASE_URL/HTTP_ADDR/COOKIE_SECURE в окружении",
+      "result": "PASS"
+    },
+    {
+      "command": "./bin/pvz-server",
+      "configuration": ".env, без DATABASE_URL/HTTP_ADDR/COOKIE_SECURE в окружении",
+      "result": "PASS"
+    },
+    {
+      "command": "bin/pvz-server без .env и переменных окружения",
+      "result": "PASS",
+      "behavior": "Понятное сообщение о создании .env из .env.example вместо запуска с пустыми настройками"
+    }
+  ]
+}

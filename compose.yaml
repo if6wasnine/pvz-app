@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: pvz
+      POSTGRES_PASSWORD: pvz_local_demo
+      POSTGRES_DB: pvz
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pvz-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pvz -d pvz"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  pvz-data:
+    name: pvz-course-data
+    external: true

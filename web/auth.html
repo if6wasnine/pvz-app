@@ -1,0 +1,12 @@
+{{define "auth.html"}}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{.Title}} — Система ПВЗ</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body data-page="{{if .Register}}register{{else}}login{{end}}" class="auth-body">
+<main class="auth-shell">
+<section class="auth-intro"><a class="brand" href="/login"><span class="brand-mark">П</span> Система ПВЗ</a><div><p class="eyebrow">ИНФОРМАЦИОННО-СПРАВОЧНАЯ СИСТЕМА</p><h1>Порядок<br>в каждом заказе.</h1><p class="intro-copy">Учёт поступлений и выдачи заказов<br>интернет-магазина в одном месте.</p></div><p class="auth-foot">Курсовой проект · Современные технологии программирования</p></section>
+<section class="auth-panel"><div class="auth-card"><span class="small-label">ПУНКТ ВЫДАЧИ ЗАКАЗОВ</span><h2>{{.Title}}</h2><p class="muted">{{if .Register}}Новая учётная запись получит роль сотрудника ПВЗ.{{else}}Введите логин и пароль для начала работы.{{end}}</p>
+<div id="notice" class="notice" role="alert" hidden></div>
+<form id="auth-form" method="post" action="/api/auth/{{if .Register}}register{{else}}login{{end}}"><label for="login">Логин</label><input id="login" name="login" maxlength="50" required autocomplete="username" autofocus>
+<label for="password">Пароль</label><input id="password" name="password" type="password" maxlength="36" required autocomplete="{{if .Register}}new-password{{else}}current-password{{end}}" aria-describedby="password-hint"><small id="password-hint">До 36 символов. Пробелы по краям учитываются.</small>
+<button class="primary wide" type="submit">{{if .Register}}Зарегистрироваться{{else}}Войти в систему{{end}} <span aria-hidden="true">→</span></button></form>
+<p class="auth-switch">{{if .Register}}Уже есть учётная запись? <a href="/login">Войти</a>{{else}}Нет учётной записи? <a href="/register">Регистрация</a>{{end}}</p>
+</div></section></main></body></html>{{end}}

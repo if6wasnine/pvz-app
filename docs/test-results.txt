@@ -1,0 +1,54 @@
+?   	pvz-app/cmd/server	[no test files]
+?   	pvz-app/internal/database	[no test files]
+?   	pvz-app/internal/middleware	[no test files]
+?   	pvz-app/internal/models	[no test files]
+?   	pvz-app/internal/repository	[no test files]
+?   	pvz-app/web	[no test files]
+=== RUN   TestPostgresScenarios
+=== RUN   TestPostgresScenarios/01_registration_login_logout
+=== RUN   TestPostgresScenarios/02_access_control
+=== RUN   TestPostgresScenarios/03_recipients
+=== RUN   TestPostgresScenarios/04_orders_and_duplicates
+=== RUN   TestPostgresScenarios/05_concurrent_and_repeated_issue
+=== RUN   TestPostgresScenarios/06_combined_search_filter_sort
+=== RUN   TestPostgresScenarios/07_delete_and_foreign_key
+=== RUN   TestPostgresScenarios/08_live_role_changes
+=== RUN   TestPostgresScenarios/09_statistics_match_database
+=== RUN   TestPostgresScenarios/10_validation_missing_records_and_constraints
+=== RUN   TestPostgresScenarios/11_restart_preserves_data_and_invalidates_sessions
+=== RUN   TestPostgresScenarios/12_csrf_and_cookie
+=== RUN   TestPostgresScenarios/13_exact_schema_and_defaults
+=== RUN   TestPostgresScenarios/14_csrf_all_mutations
+=== RUN   TestPostgresScenarios/15_malformed_json_and_content_type
+=== RUN   TestPostgresScenarios/16_change_recipient_preserves_state_and_sorting
+=== RUN   TestPostgresScenarios/17_session_rotation_and_password_boundaries
+=== RUN   TestPostgresScenarios/18_database_failure_is_safe_500
+--- PASS: TestPostgresScenarios (13.36s)
+    --- PASS: TestPostgresScenarios/01_registration_login_logout (4.94s)
+    --- PASS: TestPostgresScenarios/02_access_control (0.01s)
+    --- PASS: TestPostgresScenarios/03_recipients (0.02s)
+    --- PASS: TestPostgresScenarios/04_orders_and_duplicates (0.02s)
+    --- PASS: TestPostgresScenarios/05_concurrent_and_repeated_issue (0.06s)
+    --- PASS: TestPostgresScenarios/06_combined_search_filter_sort (0.03s)
+    --- PASS: TestPostgresScenarios/07_delete_and_foreign_key (0.02s)
+    --- PASS: TestPostgresScenarios/08_live_role_changes (1.00s)
+    --- PASS: TestPostgresScenarios/09_statistics_match_database (0.01s)
+    --- PASS: TestPostgresScenarios/10_validation_missing_records_and_constraints (0.04s)
+    --- PASS: TestPostgresScenarios/11_restart_preserves_data_and_invalidates_sessions (0.09s)
+    --- PASS: TestPostgresScenarios/12_csrf_and_cookie (0.00s)
+    --- PASS: TestPostgresScenarios/13_exact_schema_and_defaults (0.01s)
+    --- PASS: TestPostgresScenarios/14_csrf_all_mutations (0.02s)
+    --- PASS: TestPostgresScenarios/15_malformed_json_and_content_type (0.01s)
+    --- PASS: TestPostgresScenarios/16_change_recipient_preserves_state_and_sorting (0.02s)
+    --- PASS: TestPostgresScenarios/17_session_rotation_and_password_boundaries (2.97s)
+    --- PASS: TestPostgresScenarios/18_database_failure_is_safe_500 (0.03s)
+PASS
+ok  	pvz-app/internal/handlers	15.076s
+=== RUN   TestListAllowlist
+--- PASS: TestListAllowlist (0.00s)
+=== RUN   TestRequiredFieldsAndBoundaries
+--- PASS: TestRequiredFieldsAndBoundaries (0.00s)
+=== RUN   TestSafeDatabaseErrors
+--- PASS: TestSafeDatabaseErrors (0.00s)
+PASS
+ok  	pvz-app/internal/services	1.943s

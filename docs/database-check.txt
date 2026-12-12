@@ -1,0 +1,57 @@
+                                                             version                                                              
+----------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.9 (Debian 17.9-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+
+ table_name 
+------------
+ orders
+ recipients
+ users
+(3 rows)
+
+ table_name |  column_name  |        data_type         | character_maximum_length | is_nullable |             column_default             
+------------+---------------+--------------------------+--------------------------+-------------+----------------------------------------
+ orders     | id            | bigint                   |                          | NO          | nextval('orders_id_seq'::regclass)
+ orders     | order_number  | character varying        |                       50 | NO          | 
+ orders     | recipient_id  | bigint                   |                          | NO          | 
+ orders     | status        | character varying        |                       20 | NO          | 'in_pvz'::character varying
+ orders     | received_at   | timestamp with time zone |                          | NO          | 
+ orders     | issued_at     | timestamp with time zone |                          | YES         | 
+ recipients | id            | bigint                   |                          | NO          | nextval('recipients_id_seq'::regclass)
+ recipients | full_name     | character varying        |                      150 | NO          | 
+ recipients | phone         | character varying        |                       20 | NO          | 
+ users      | id            | bigint                   |                          | NO          | nextval('users_id_seq'::regclass)
+ users      | login         | character varying        |                       50 | NO          | 
+ users      | password_hash | character varying        |                      255 | NO          | 
+ users      | role          | character varying        |                       20 | NO          | 'employee'::character varying
+(13 rows)
+
+ table_name |          conname          |                                                                               definition                                                                                
+------------+---------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ orders     | fk_orders_recipient       | FOREIGN KEY (recipient_id) REFERENCES recipients(id) ON UPDATE RESTRICT ON DELETE RESTRICT
+ orders     | orders_number_nonempty    | CHECK ((length(btrim((order_number)::text)) > 0))
+ orders     | orders_pkey               | PRIMARY KEY (id)
+ orders     | orders_state_valid        | CHECK (((((status)::text = 'in_pvz'::text) AND (issued_at IS NULL)) OR (((status)::text = 'issued'::text) AND (issued_at IS NOT NULL) AND (issued_at >= received_at))))
+ recipients | recipients_name_nonempty  | CHECK ((length(btrim((full_name)::text)) > 0))
+ recipients | recipients_phone_nonempty | CHECK ((length(btrim((phone)::text)) > 0))
+ recipients | recipients_pkey           | PRIMARY KEY (id)
+ users      | users_login_nonempty      | CHECK ((length(btrim((login)::text)) > 0))
+ users      | users_pkey                | PRIMARY KEY (id)
+ users      | users_role_valid          | CHECK (((role)::text = ANY ((ARRAY['employee'::character varying, 'admin'::character varying])::text[])))
+(10 rows)
+
+ tablename  |        indexname        |                                        indexdef                                         
+------------+-------------------------+-----------------------------------------------------------------------------------------
+ orders     | idx_orders_order_number | CREATE UNIQUE INDEX idx_orders_order_number ON public.orders USING btree (order_number)
+ orders     | orders_pkey             | CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)
+ recipients | recipients_pkey         | CREATE UNIQUE INDEX recipients_pkey ON public.recipients USING btree (id)
+ users      | idx_users_login         | CREATE UNIQUE INDEX idx_users_login ON public.users USING btree (login)
+ users      | users_pkey              | CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+(5 rows)
+
+ users | recipients | orders | in_pvz | issued 
+-------+------------+--------+--------+--------
+     2 |          4 |      6 |      4 |      2
+(1 row)
+

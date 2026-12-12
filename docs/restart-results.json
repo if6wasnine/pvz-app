@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Реальный перезапуск бинарного сервера",
+    "Данные PostgreSQL сохранены",
+    "Старые сессии недействительны",
+    "Повторный seed без дубликатов"
+  ],
+  "statistics_before_and_after": {
+    "total_orders": 6,
+    "in_pvz": 4,
+    "issued": 2,
+    "total_users": 2
+  }
+}
